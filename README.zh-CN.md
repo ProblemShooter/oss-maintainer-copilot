@@ -61,6 +61,11 @@ node bin/oss-maintainer-copilot.js audit --input examples/snapshot.json
 
 完整示例报告：[docs/demo-report.md](docs/demo-report.md)
 
+本项目已经用于生成真实开源仓库维护报告：
+
+- [`lianxin-medicine-garden`](docs/maintainer-reports/lianxin-medicine-garden.md)
+- [`alaya-protocol`](docs/maintainer-reports/alaya-protocol.md)
+
 ## CLI 用法
 
 使用离线快照：

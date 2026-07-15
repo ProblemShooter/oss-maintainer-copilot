@@ -1,8 +1,8 @@
 const CATEGORY_RULES = [
-  ['possible-security', ['security', 'vulnerability', 'cve', 'token leak', 'secret', 'credential']],
+  ['possible-security', ['vulnerability', 'cve', 'token leak', 'secret leak', 'credential leak', 'exposed token', 'exposed secret', 'exploit']],
   ['bug', ['bug', 'crash', 'exception', 'error', 'broken', 'fails', 'failure']],
   ['feature', ['feature', 'request', 'support', 'add ', 'enhancement']],
-  ['docs', ['docs', 'documentation', 'readme', 'guide', 'typo']],
+  ['docs', ['docs', 'documentation', 'readme', 'guide', 'typo', 'checklist', 'privacy']],
   ['question', ['question', 'how do', 'help', 'usage']],
   ['maintenance', ['chore', 'refactor', 'dependency', 'ci', 'release']]
 ];

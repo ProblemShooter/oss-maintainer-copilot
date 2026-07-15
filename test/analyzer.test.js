@@ -37,6 +37,15 @@ test('classifies issues from labels and title/body signals', () => {
     }).category,
     'possible-security'
   );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Roadmap: privacy review checklist for experience seeds',
+      body: 'Document safety review steps.',
+      labels: [{ name: 'privacy' }]
+    }).category,
+    'docs'
+  );
 });
 
 test('scores pull request risk from churn, sensitive paths, draft state, CI, and tests', () => {
