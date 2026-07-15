@@ -1,0 +1,86 @@
+{
+  "repository": {
+    "full_name": "woshishadowhunter/example-project",
+    "description": "Example repository used to demonstrate OSS Maintainer Copilot.",
+    "stargazers_count": 18,
+    "forks_count": 4,
+    "open_issues_count": 3,
+    "pushed_at": "2026-07-12T00:00:00Z"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    ".github/workflows/ci.yml",
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    ".github/pull_request_template.md"
+  ],
+  "issues": [
+    {
+      "number": 11,
+      "title": "Bug: report crashes when issue body is empty",
+      "body": "",
+      "labels": []
+    },
+    {
+      "number": 12,
+      "title": "Add GitLab mirror support",
+      "body": "Feature request for maintainers with mirrored repositories.",
+      "labels": []
+    },
+    {
+      "number": 13,
+      "title": "Potential token leak in debug output",
+      "body": "Security concern: token appears in logs.",
+      "labels": []
+    }
+  ],
+  "pulls": [
+    {
+      "number": 21,
+      "title": "feat: rewrite analyzer pipeline",
+      "draft": true,
+      "changed_files": 18,
+      "additions": 1200,
+      "deletions": 220,
+      "check_state": "pending",
+      "labels": [],
+      "files": [
+        { "filename": "src/analyzer.js" },
+        { "filename": ".github/workflows/ci.yml" }
+      ]
+    },
+    {
+      "number": 22,
+      "title": "docs: clarify GitHub Action setup",
+      "draft": false,
+      "changed_files": 2,
+      "additions": 40,
+      "deletions": 5,
+      "check_state": "success",
+      "labels": [{ "name": "documentation" }],
+      "files": [
+        { "filename": "README.md" },
+        { "filename": "docs/action.md" }
+      ]
+    }
+  ],
+  "mergedPulls": [
+    {
+      "number": 17,
+      "title": "feat: add JSON report output",
+      "labels": []
+    },
+    {
+      "number": 18,
+      "title": "fix: handle empty issue bodies",
+      "labels": []
+    },
+    {
+      "number": 19,
+      "title": "Improve README examples",
+      "labels": [{ "name": "documentation" }]
+    }
+  ]
+}

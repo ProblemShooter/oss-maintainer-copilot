@@ -1,0 +1,135 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const {
+  analyzeSnapshot,
+  buildReleaseNotes,
+  checkReadiness,
+  classifyIssue,
+  scorePullRequest
+} = require('../src/analyzer');
+
+test('classifies issues from labels and title/body signals', () => {
+  assert.equal(
+    classifyIssue({
+      title: 'Crash when running audit on Windows',
+      body: 'The CLI throws an exception.',
+      labels: [{ name: 'bug' }]
+    }).category,
+    'bug'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Add GitLab support',
+      body: 'Feature request for mirrored repositories.',
+      labels: []
+    }).category,
+    'feature'
+  );
+
+  assert.equal(
+    classifyIssue({
+      title: 'Potential token leak in report logs',
+      body: 'Security concern: token is printed in plain text.',
+      labels: []
+    }).category,
+    'possible-security'
+  );
+});
+
+test('scores pull request risk from churn, sensitive paths, draft state, CI, and tests', () => {
+  const risk = scorePullRequest({
+    title: 'Update auth and CI',
+    draft: false,
+    changed_files: 14,
+    additions: 900,
+    deletions: 120,
+    files: [
+      { filename: 'src/auth/session.js' },
+      { filename: '.github/workflows/ci.yml' },
+      { filename: 'package-lock.json' }
+    ],
+    labels: [{ name: 'security' }],
+    check_state: 'failure'
+  });
+
+  assert.equal(risk.level, 'high');
+  assert.match(risk.summary, /sensitive paths/i);
+  assert.ok(risk.reasons.includes('CI is failing or missing'));
+  assert.ok(risk.reasons.includes('No test files changed'));
+});
+
+test('groups merged pull requests into release note sections', () => {
+  const notes = buildReleaseNotes([
+    { number: 1, title: 'feat: add JSON report output', labels: [] },
+    { number: 2, title: 'fix: handle empty issue bodies', labels: [] },
+    { number: 3, title: 'Improve README examples', labels: [{ name: 'documentation' }] }
+  ]);
+
+  assert.deepEqual(notes.features, ['#1 feat: add JSON report output']);
+  assert.deepEqual(notes.fixes, ['#2 fix: handle empty issue bodies']);
+  assert.deepEqual(notes.docs, ['#3 Improve README examples']);
+});
+
+test('checks repository readiness from community files and recent activity', () => {
+  const readiness = checkReadiness({
+    repository: {
+      full_name: 'owner/project',
+      pushed_at: '2026-07-10T00:00:00Z'
+    },
+    files: [
+      'README.md',
+      'LICENSE',
+      'CONTRIBUTING.md',
+      'SECURITY.md',
+      '.github/workflows/ci.yml',
+      '.github/ISSUE_TEMPLATE/bug_report.md',
+      '.github/pull_request_template.md'
+    ]
+  }, { now: new Date('2026-07-15T00:00:00Z') });
+
+  assert.equal(readiness.score, 8);
+  assert.equal(readiness.items.readme.present, true);
+  assert.equal(readiness.items.securityPolicy.present, true);
+  assert.equal(readiness.items.recentActivity.present, true);
+});
+
+test('analyzes a full snapshot into maintainer recommendations', () => {
+  const analysis = analyzeSnapshot({
+    repository: {
+      full_name: 'owner/project',
+      description: 'Useful OSS project',
+      stargazers_count: 10,
+      forks_count: 2,
+      open_issues_count: 2,
+      pushed_at: '2026-07-10T00:00:00Z'
+    },
+    files: ['README.md', 'LICENSE'],
+    issues: [
+      { number: 7, title: 'Bug: audit crashes', body: '', labels: [] }
+    ],
+    pulls: [
+      {
+        number: 9,
+        title: 'feat: rewrite analyzer',
+        draft: true,
+        changed_files: 30,
+        additions: 1600,
+        deletions: 300,
+        files: [{ filename: 'src/analyzer.js' }],
+        labels: [],
+        check_state: 'pending'
+      }
+    ],
+    mergedPulls: [
+      { number: 4, title: 'docs: add action usage', labels: [] }
+    ]
+  }, { now: new Date('2026-07-15T00:00:00Z') });
+
+  assert.equal(analysis.repository.fullName, 'owner/project');
+  assert.equal(analysis.issueTriage[0].category, 'bug');
+  assert.equal(analysis.pullRequestRisks[0].level, 'high');
+  assert.ok(analysis.recommendations.some((item) => item.includes('PR #9')));
+  assert.ok(analysis.recommendations.some((item) => item.includes('community files')));
+});

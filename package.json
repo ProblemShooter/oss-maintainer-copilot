@@ -1,0 +1,43 @@
+{
+  "name": "oss-maintainer-copilot",
+  "version": "0.1.0",
+  "description": "Dependency-light maintainer automation reports for GitHub repositories.",
+  "license": "MIT",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/woshishadowhunter/oss-maintainer-copilot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/woshishadowhunter/oss-maintainer-copilot/issues"
+  },
+  "homepage": "https://github.com/woshishadowhunter/oss-maintainer-copilot#readme",
+  "bin": {
+    "oss-maintainer-copilot": "bin/oss-maintainer-copilot.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check bin/oss-maintainer-copilot.js && node --check src/analyzer.js && node --check src/report.js && node --check src/github.js && node --check src/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "keywords": [
+    "open-source",
+    "maintainer",
+    "github",
+    "triage",
+    "release-notes",
+    "ai-agents",
+    "codex"
+  ]
+}
