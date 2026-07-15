@@ -1,16 +1,35 @@
 # OSS Maintainer Copilot
 
-Dependency-light maintainer automation reports for GitHub repositories.
+Issue triage, pull request review summaries, release notes, and repository hygiene reports for open-source maintainers.
 
-`oss-maintainer-copilot` helps open-source maintainers turn repository activity into a weekly review report: issue triage, pull request risk, draft release notes, repository readiness, and recommended maintainer actions.
+`oss-maintainer-copilot` is a dependency-light CLI and GitHub Action workflow for maintainers who want a repeatable first-pass review of repository activity. It turns GitHub issues, pull requests, merged PRs, and community files into a practical maintainer report: issue triage, PR risk, draft release notes, repository readiness, and recommended next actions.
 
-It is intentionally useful without paid services. The MVP uses deterministic rules and GitHub data only. Optional AI-assisted summaries can be added later without replacing the local analyzer.
+It is intentionally useful without paid services. The MVP uses deterministic rules and GitHub data only, so projects can run it in CI without sending repository data to a third-party model. Optional AI-assisted summaries can be added later without replacing the local analyzer.
+
+## Use Cases
+
+- Run a weekly GitHub Actions report before maintainer triage.
+- Find possible security issues that should not sit in a public issue queue.
+- Prioritize pull requests that touch CI, auth, permissions, lockfiles, or other sensitive paths.
+- Draft release notes from merged pull requests.
+- Check whether a repository has the community files that make outside contribution easier.
+- Produce JSON output for dashboards, bots, or future AI-assisted maintainer workflows.
 
 ## Why It Exists
 
 Small maintainers still carry serious responsibilities: issue triage, pull request review, release notes, contributor guidance, and security hygiene. This tool makes those workflows visible and repeatable.
 
 It is also designed around maintainer workflows that programs like Codex for Open Source care about: PR review, issue triage, release workflows, security/code-quality checks, and evidence of active maintenance.
+
+## How It Is Different
+
+Most tools in this space solve one slice: changelog generation, label automation, issue routing, or AI code review. `oss-maintainer-copilot` focuses on the maintainer's weekly operating view:
+
+- It combines issue triage, pull request risk, release notes, and repository readiness in one report.
+- It explains why an item was flagged instead of only assigning a label.
+- It works from an offline JSON snapshot or GitHub REST API.
+- It has no runtime dependencies and no required AI provider.
+- It can become an AI-assisted workflow later without locking users into one model or hosting service.
 
 ## Features
 
@@ -43,6 +62,17 @@ After publishing to npm, the expected usage is:
 ```bash
 npx oss-maintainer-copilot audit --repo owner/project
 ```
+
+## Quick Demo
+
+```bash
+git clone https://github.com/woshishadowhunter/oss-maintainer-copilot.git
+cd oss-maintainer-copilot
+npm install
+node bin/oss-maintainer-copilot.js audit --input examples/snapshot.json
+```
+
+The demo prints a Markdown maintainer report with sections for repository readiness, issue triage, PR risk, draft release notes, and recommended maintainer actions.
 
 ## CLI Usage
 
@@ -127,6 +157,19 @@ jobs:
 - Multi-repository dashboard snapshots for maintainers who own several projects.
 - Label sync suggestions with a dry-run mode.
 
+## Related Project Categories
+
+This project is meant to sit between several existing GitHub automation categories:
+
+- Issue triage automation
+- Pull request review automation
+- Release notes and changelog generation
+- GitHub Action maintainer workflows
+- Repository health and community-file checks
+- Agent-ready OSS maintenance workflows
+
+See `docs/discovery-and-positioning.md` for the positioning notes used to shape the README and roadmap.
+
 ## Development
 
 ```bash
@@ -146,4 +189,3 @@ Please do not open public issues for sensitive vulnerabilities. See `SECURITY.md
 ## License
 
 MIT
-

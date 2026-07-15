@@ -1,7 +1,7 @@
 {
   "name": "oss-maintainer-copilot",
   "version": "0.1.0",
-  "description": "Dependency-light maintainer automation reports for GitHub repositories.",
+  "description": "Issue triage, PR risk, release notes, and repository hygiene reports for open-source maintainers.",
   "license": "MIT",
   "type": "commonjs",
   "repository": {
@@ -25,6 +25,7 @@
   "files": [
     "bin",
     "src",
+    "docs",
     "examples",
     "README.md",
     "LICENSE",
@@ -34,9 +35,17 @@
   "keywords": [
     "open-source",
     "maintainer",
+    "maintainer-tools",
     "github",
+    "github-action",
+    "github-actions",
     "triage",
+    "issue-triage",
+    "pull-request-review",
     "release-notes",
+    "release-management",
+    "repository-hygiene",
+    "automation",
     "ai-agents",
     "codex"
   ]
