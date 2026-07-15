@@ -18,6 +18,11 @@ The project should be discoverable for maintainers searching for:
 - open-source maintenance automation
 - Codex maintainer automation
 - AI-assisted maintainer workflows
+- 开源维护工具
+- GitHub issue 自动分类
+- PR 风险评分
+- 维护者周报
+- release notes 自动生成
 
 ## Related Categories
 
@@ -60,4 +65,3 @@ Good next promotion steps:
 - Open beginner-friendly issues for the roadmap so outside contributors can help.
 - Publish an npm package after the first two roadmap issues are implemented.
 - Add screenshots of the Markdown report to the README once the report format stabilizes.
-

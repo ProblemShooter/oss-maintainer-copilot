@@ -1,5 +1,7 @@
 # OSS Maintainer Copilot
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 Issue triage, pull request review summaries, release notes, and repository hygiene reports for open-source maintainers.
 
 `oss-maintainer-copilot` is a dependency-light CLI and GitHub Action workflow for maintainers who want a repeatable first-pass review of repository activity. It turns GitHub issues, pull requests, merged PRs, and community files into a practical maintainer report: issue triage, PR risk, draft release notes, repository readiness, and recommended next actions.
