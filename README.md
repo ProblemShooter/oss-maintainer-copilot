@@ -74,6 +74,10 @@ node bin/oss-maintainer-copilot.js audit --input examples/snapshot.json
 
 The demo prints a Markdown maintainer report with sections for repository readiness, issue triage, PR risk, draft release notes, and recommended maintainer actions.
 
+![OSS Maintainer Copilot report preview](docs/assets/demo-report.png)
+
+Read the full generated example: [`docs/demo-report.md`](docs/demo-report.md).
+
 ## CLI Usage
 
 Use an offline snapshot:

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSS Maintainer Copilot Demo Report</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #eef2f7;
+      color: #172033;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page {
+      width: 1360px;
+      padding: 48px;
+      margin: 0 auto;
+    }
+    .report {
+      background: #ffffff;
+      border: 1px solid #d8e0ec;
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(23, 32, 51, 0.16);
+      overflow: hidden;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      padding: 42px 46px;
+      background: linear-gradient(135deg, #10233f 0%, #14565f 52%, #1d7b63 100%);
+      color: #ffffff;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #a7f3d0;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: 54px;
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: #dbeafe;
+      font-size: 25px;
+      line-height: 1.45;
+    }
+    .scorecard {
+      align-self: stretch;
+      min-width: 360px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .metric {
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .metric strong {
+      display: block;
+      font-size: 36px;
+      line-height: 1;
+    }
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: #dbeafe;
+      font-size: 16px;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      padding: 34px;
+    }
+    .section {
+      border: 1px solid #d8e0ec;
+      border-radius: 14px;
+      padding: 24px;
+      background: #fbfdff;
+    }
+    .section.wide { grid-column: 1 / -1; }
+    h2 {
+      margin: 0 0 18px;
+      font-size: 26px;
+      letter-spacing: 0;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill, .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 750;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .pill.pass { background: #dcfce7; color: #166534; }
+    .pill.missing { background: #fee2e2; color: #991b1b; }
+    .tag { background: #e0f2fe; color: #075985; }
+    .tag.danger, .tag.high { background: #fee2e2; color: #991b1b; }
+    .tag.medium { background: #fef3c7; color: #92400e; }
+    .tag.low { background: #dcfce7; color: #166534; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+    }
+    th {
+      color: #475569;
+      font-size: 14px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+    th, td {
+      padding: 13px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    td:first-child {
+      font-weight: 750;
+      color: #334155;
+      white-space: nowrap;
+    }
+    ul {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    .actions li + li { margin-top: 10px; }
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .note-box {
+      padding: 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .note-box h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="report">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">OSS Maintainer Copilot</p>
+          <h1>Weekly maintainer report for woshishadowhunter/example-project</h1>
+          <p class="subtitle">Issue triage, PR risk, draft release notes, repository readiness, and recommended maintainer actions from one CLI command.</p>
+        </div>
+        <div class="scorecard">
+          <div class="metric"><strong>3</strong><span>issues triaged</span></div>
+          <div class="metric"><strong>2</strong><span>PRs reviewed</span></div>
+          <div class="metric"><strong>1</strong><span>high-risk PRs</span></div>
+          <div class="metric"><strong>8/8</strong><span>readiness score</span></div>
+        </div>
+      </section>
+      <section class="content">
+        <div class="section">
+          <h2>Repository Readiness</h2>
+          <div class="pills"><span class="pill pass">readme: pass</span>
+<span class="pill pass">license: pass</span>
+<span class="pill pass">contributing: pass</span>
+<span class="pill pass">securityPolicy: pass</span>
+<span class="pill pass">ciWorkflow: pass</span>
+<span class="pill pass">issueTemplate: pass</span>
+<span class="pill pass">pullRequestTemplate: pass</span>
+<span class="pill pass">recentActivity: pass</span></div>
+        </div>
+        <div class="section">
+          <h2>Recommended Actions</h2>
+          <ul class="actions"><li>Review PR #21 before merge: PR is still a draft, Large change size, Touches sensitive paths, CI is failing or missing, No test files changed.</li>
+<li>Triage possible security issue #13 privately if it contains sensitive details.</li></ul>
+        </div>
+        <div class="section wide">
+          <h2>Issue Triage</h2>
+          <table>
+            <thead><tr><th>Issue</th><th>Category</th><th>Priority</th><th>Title</th></tr></thead>
+            <tbody>
+      <tr>
+        <td>#11</td>
+        <td><span class="tag ">bug</span></td>
+        <td>normal</td>
+        <td>Bug: report crashes when issue body is empty</td>
+      </tr>
+
+      <tr>
+        <td>#12</td>
+        <td><span class="tag ">feature</span></td>
+        <td>low</td>
+        <td>Add GitLab mirror support</td>
+      </tr>
+
+      <tr>
+        <td>#13</td>
+        <td><span class="tag danger">possible-security</span></td>
+        <td>urgent</td>
+        <td>Potential token leak in debug output</td>
+      </tr></tbody>
+          </table>
+        </div>
+        <div class="section wide">
+          <h2>Pull Request Risk</h2>
+          <table>
+            <thead><tr><th>PR</th><th>Risk</th><th>Score</th><th>Title</th><th>Reasons</th></tr></thead>
+            <tbody>
+      <tr>
+        <td>#21</td>
+        <td><span class="tag high">high</span></td>
+        <td>7</td>
+        <td>feat: rewrite analyzer pipeline</td>
+        <td>PR is still a draft, Large change size, Touches sensitive paths, CI is failing or missing, No test files changed</td>
+      </tr>
+
+      <tr>
+        <td>#22</td>
+        <td><span class="tag low">low</span></td>
+        <td>1</td>
+        <td>docs: clarify GitHub Action setup</td>
+        <td>No test files changed</td>
+      </tr></tbody>
+          </table>
+        </div>
+        <div class="section wide">
+          <h2>Draft Release Notes</h2>
+          <div class="notes">
+            <div class="note-box"><h3>Features</h3><ul><li>#17 feat: add JSON report output</li></ul></div>
+            <div class="note-box"><h3>Fixes</h3><ul><li>#18 fix: handle empty issue bodies</li></ul></div>
+            <div class="note-box"><h3>Docs</h3><ul><li>#19 Improve README examples</li></ul></div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -17,7 +17,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check bin/oss-maintainer-copilot.js && node --check src/analyzer.js && node --check src/report.js && node --check src/github.js && node --check src/cli.js"
+    "check": "node --check bin/oss-maintainer-copilot.js && node --check src/analyzer.js && node --check src/report.js && node --check src/github.js && node --check src/cli.js && node --check scripts/generate-demo-assets.js",
+    "demo:assets": "node scripts/generate-demo-assets.js"
   },
   "engines": {
     "node": ">=18"
@@ -25,6 +26,7 @@
   "files": [
     "bin",
     "src",
+    "scripts",
     "docs",
     "examples",
     "README.md",
