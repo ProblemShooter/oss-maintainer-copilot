@@ -34,6 +34,15 @@ const analysis = {
   pullRequestRisks: [
     { number: 9, title: 'feat: rewrite analyzer', level: 'high', score: 6, reasons: ['Large change size'] }
   ],
+  actionQueue: [
+    {
+      target: 'pr #9',
+      severity: 'high',
+      reason: 'Large change size',
+      nextStep: 'Review risk before merge.',
+      replyTemplate: 'Please add focused tests before merge.'
+    }
+  ],
   releaseNotes: {
     features: ['#3 feat: add JSON output'],
     fixes: [],
@@ -54,6 +63,8 @@ test('renders stable markdown maintainer report sections', () => {
   assert.match(markdown, /\| #7 \| bug \| normal \| Bug: audit crashes \|/);
   assert.match(markdown, /## Pull Request Risk/);
   assert.match(markdown, /\| #9 \| high \| 6 \| feat: rewrite analyzer \| Large change size \|/);
+  assert.match(markdown, /## Maintainer Action Queue/);
+  assert.match(markdown, /\| pr #9 \| high \| Review risk before merge\. \| Please add focused tests before merge\. \|/);
   assert.match(markdown, /## Draft Release Notes/);
   assert.match(markdown, /### Features/);
   assert.match(markdown, /- #3 feat: add JSON output/);
@@ -65,5 +76,6 @@ test('renders JSON report with two-space formatting', () => {
   const parsed = JSON.parse(json);
 
   assert.equal(parsed.repository.fullName, 'owner/project');
+  assert.equal(parsed.actionQueue[0].replyTemplate, 'Please add focused tests before merge.');
   assert.match(json, /\n  "generatedAt"/);
 });

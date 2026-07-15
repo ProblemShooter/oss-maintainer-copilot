@@ -51,6 +51,16 @@ function renderPreviewHtml(analysis) {
       </tr>`)
     .join('\n');
 
+  const actionQueue = analysis.actionQueue
+    .map((item) => `
+      <tr>
+        <td>${escapeHtml(item.target)}</td>
+        <td><span class="tag ${item.severity}">${escapeHtml(item.severity)}</span></td>
+        <td>${escapeHtml(item.nextStep)}</td>
+        <td>${escapeHtml(item.replyTemplate)}</td>
+      </tr>`)
+    .join('\n');
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -244,6 +254,13 @@ function renderPreviewHtml(analysis) {
           <table>
             <thead><tr><th>Issue</th><th>Category</th><th>Priority</th><th>Title</th></tr></thead>
             <tbody>${issues}</tbody>
+          </table>
+        </div>
+        <div class="section wide">
+          <h2>Maintainer Action Queue</h2>
+          <table>
+            <thead><tr><th>Target</th><th>Severity</th><th>Next Step</th><th>Suggested Reply</th></tr></thead>
+            <tbody>${actionQueue}</tbody>
           </table>
         </div>
         <div class="section wide">

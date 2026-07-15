@@ -185,6 +185,95 @@ function buildRecommendations(analysis) {
   return recommendations;
 }
 
+function missingReadinessItems(analysis) {
+  return Object.entries(analysis.readiness.items)
+    .filter(([, item]) => !item.present)
+    .map(([key]) => key);
+}
+
+function actionPriority(severity) {
+  return {
+    urgent: 0,
+    high: 1,
+    medium: 2,
+    normal: 3,
+    low: 4
+  }[severity] ?? 5;
+}
+
+function buildIssueAction(issue) {
+  if (issue.category === 'possible-security') {
+    return {
+      target: `issue #${issue.number}`,
+      severity: 'urgent',
+      reason: 'Possible security-sensitive details should not remain untriaged in a public queue.',
+      nextStep: 'Move sensitive details to a private security channel, acknowledge the reporter, and decide whether to keep the public issue open.',
+      replyTemplate: 'Thanks for flagging this. This may involve sensitive details, so I am going to move the investigation to a private security channel and follow up with a safe public summary when appropriate.'
+    };
+  }
+
+  if (issue.category === 'bug') {
+    return {
+      target: `issue #${issue.number}`,
+      severity: issue.priority === 'normal' ? 'normal' : issue.priority,
+      reason: 'A bug report needs enough reproduction detail before a maintainer can act on it.',
+      nextStep: 'Ask for reproduction steps, expected behavior, actual behavior, version, operating system, and logs.',
+      replyTemplate: 'Thanks for the report. Could you add reproduction steps, expected behavior, actual behavior, your version, operating system, and any relevant logs? That will make this actionable for maintainers.'
+    };
+  }
+
+  if (issue.category === 'feature') {
+    return {
+      target: `issue #${issue.number}`,
+      severity: 'low',
+      reason: 'Feature requests need a clear maintainer value proposition before they enter the roadmap.',
+      nextStep: 'Ask for the maintainer workflow, expected user benefit, and whether the requester can help test or contribute.',
+      replyTemplate: 'Thanks for the suggestion. Could you describe the maintainer workflow this improves, the expected user benefit, and whether you would be able to help test or contribute the change?'
+    };
+  }
+
+  return null;
+}
+
+function buildPullRequestAction(pr) {
+  if (!['high', 'medium'].includes(pr.level)) return null;
+
+  return {
+    target: `pr #${pr.number}`,
+    severity: pr.level,
+    reason: pr.reasons.join(', '),
+    nextStep: 'Review the risk reasons before merge, require passing CI, and ask for tests or a smaller split if the change is large.',
+    replyTemplate: `Thanks for the PR. Before this is ready to merge, please address these review risks: ${pr.reasons.join(', ')}. Passing CI and focused tests will make the review much easier.`
+  };
+}
+
+function buildRepositoryAction(analysis) {
+  const missing = missingReadinessItems(analysis);
+  if (!missing.length) return null;
+
+  return {
+    target: 'repository',
+    severity: missing.includes('securityPolicy') || missing.includes('ciWorkflow') ? 'high' : 'medium',
+    reason: `Missing readiness checks: ${missing.join(', ')}.`,
+    nextStep: `Add missing community files: ${missing.join(', ')}.`,
+    replyTemplate: 'This repository is missing a few maintainer-readiness files. Adding them will make outside contributions safer and easier to review.'
+  };
+}
+
+function buildActionQueue(analysis) {
+  const actions = [
+    buildRepositoryAction(analysis),
+    ...(analysis.issueTriage || []).map(buildIssueAction),
+    ...(analysis.pullRequestRisks || []).map(buildPullRequestAction)
+  ].filter(Boolean);
+
+  return actions.sort((left, right) => {
+    const severity = actionPriority(left.severity) - actionPriority(right.severity);
+    if (severity !== 0) return severity;
+    return left.target.localeCompare(right.target);
+  });
+}
+
 function analyzeSnapshot(snapshot, options = {}) {
   const repository = snapshot.repository || {};
   const issueTriage = (snapshot.issues || []).map(classifyIssue);
@@ -210,15 +299,18 @@ function analyzeSnapshot(snapshot, options = {}) {
     issueTriage,
     pullRequestRisks,
     releaseNotes,
+    actionQueue: [],
     recommendations: []
   };
 
+  analysis.actionQueue = buildActionQueue(analysis);
   analysis.recommendations = buildRecommendations(analysis);
   return analysis;
 }
 
 module.exports = {
   analyzeSnapshot,
+  buildActionQueue,
   buildReleaseNotes,
   checkReadiness,
   classifyIssue,

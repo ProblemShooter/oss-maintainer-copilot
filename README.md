@@ -37,6 +37,7 @@ Most tools in this space solve one slice: changelog generation, label automation
 - Scores open PRs as low, medium, or high risk.
 - Flags large churn, draft PRs, sensitive paths, CI failure/pending state, and missing tests.
 - Drafts release-note sections from recently merged PRs.
+- Builds a maintainer action queue with next steps and suggested reply templates.
 - Checks repository readiness: README, license, contributing guide, security policy, CI, issue templates, PR template, and recent activity.
 - Outputs Markdown for maintainers and JSON for automation.
 - Runs from a local JSON snapshot or directly from GitHub REST API.
@@ -72,7 +73,7 @@ npm install
 node bin/oss-maintainer-copilot.js audit --input examples/snapshot.json
 ```
 
-The demo prints a Markdown maintainer report with sections for repository readiness, issue triage, PR risk, draft release notes, and recommended maintainer actions.
+The demo prints a Markdown maintainer report with sections for repository readiness, issue triage, PR risk, a maintainer action queue, draft release notes, and recommended maintainer actions.
 
 ![OSS Maintainer Copilot report preview](docs/assets/demo-report.png)
 
@@ -160,6 +161,7 @@ jobs:
 - SARIF or Code Scanning output for security-sensitive repository hygiene checks.
 - Multi-repository dashboard snapshots for maintainers who own several projects.
 - Label sync suggestions with a dry-run mode.
+- One-command export of the maintainer action queue into issue comments, project items, or saved triage notes.
 
 ## Related Project Categories
 

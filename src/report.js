@@ -29,6 +29,15 @@ function renderPullRequestTable(items) {
   ].join('\n');
 }
 
+function renderActionQueue(items) {
+  if (!items.length) return 'No maintainer actions suggested in this snapshot.';
+  return [
+    '| Target | Severity | Next step | Suggested reply |',
+    '| --- | --- | --- | --- |',
+    ...items.map((item) => `| ${tableEscape(item.target)} | ${item.severity} | ${tableEscape(item.nextStep)} | ${tableEscape(item.replyTemplate)} |`)
+  ].join('\n');
+}
+
 function renderReleaseSection(title, items) {
   const lines = [`### ${title}`];
   if (!items.length) {
@@ -66,6 +75,10 @@ function renderMarkdownReport(analysis) {
     '## Pull Request Risk',
     '',
     renderPullRequestTable(analysis.pullRequestRisks || []),
+    '',
+    '## Maintainer Action Queue',
+    '',
+    renderActionQueue(analysis.actionQueue || []),
     '',
     '## Draft Release Notes',
     '',

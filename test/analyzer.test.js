@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 
 const {
   analyzeSnapshot,
+  buildActionQueue,
   buildReleaseNotes,
   checkReadiness,
   classifyIssue,
@@ -132,4 +133,53 @@ test('analyzes a full snapshot into maintainer recommendations', () => {
   assert.equal(analysis.pullRequestRisks[0].level, 'high');
   assert.ok(analysis.recommendations.some((item) => item.includes('PR #9')));
   assert.ok(analysis.recommendations.some((item) => item.includes('community files')));
+});
+
+test('builds an actionable maintainer queue with next steps and reply templates', () => {
+  const analysis = analyzeSnapshot({
+    repository: {
+      full_name: 'owner/project',
+      pushed_at: '2026-07-10T00:00:00Z'
+    },
+    files: ['README.md'],
+    issues: [
+      {
+        number: 13,
+        title: 'Potential token leak in debug output',
+        body: 'The debug output contains a token.',
+        labels: []
+      },
+      {
+        number: 14,
+        title: 'Bug: install command fails on Windows',
+        body: '',
+        labels: []
+      }
+    ],
+    pulls: [
+      {
+        number: 21,
+        title: 'feat: rewrite analyzer pipeline',
+        draft: true,
+        changed_files: 18,
+        additions: 1200,
+        deletions: 220,
+        check_state: 'failure',
+        labels: [],
+        files: [{ filename: '.github/workflows/ci.yml' }]
+      }
+    ],
+    mergedPulls: []
+  }, { now: new Date('2026-07-15T00:00:00Z') });
+
+  const queue = buildActionQueue(analysis);
+
+  assert.equal(queue[0].target, 'issue #13');
+  assert.equal(queue[0].severity, 'urgent');
+  assert.match(queue[0].nextStep, /move sensitive details/i);
+  assert.match(queue[0].replyTemplate, /Thanks for flagging this/);
+
+  assert.ok(queue.some((item) => item.target === 'pr #21' && item.severity === 'high'));
+  assert.ok(queue.some((item) => item.target === 'repository' && item.nextStep.includes('Add missing community files')));
+  assert.ok(queue.some((item) => item.target === 'issue #14' && item.replyTemplate.includes('reproduction steps')));
 });

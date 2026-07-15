@@ -222,6 +222,40 @@
           </table>
         </div>
         <div class="section wide">
+          <h2>Maintainer Action Queue</h2>
+          <table>
+            <thead><tr><th>Target</th><th>Severity</th><th>Next Step</th><th>Suggested Reply</th></tr></thead>
+            <tbody>
+      <tr>
+        <td>issue #13</td>
+        <td><span class="tag urgent">urgent</span></td>
+        <td>Move sensitive details to a private security channel, acknowledge the reporter, and decide whether to keep the public issue open.</td>
+        <td>Thanks for flagging this. This may involve sensitive details, so I am going to move the investigation to a private security channel and follow up with a safe public summary when appropriate.</td>
+      </tr>
+
+      <tr>
+        <td>pr #21</td>
+        <td><span class="tag high">high</span></td>
+        <td>Review the risk reasons before merge, require passing CI, and ask for tests or a smaller split if the change is large.</td>
+        <td>Thanks for the PR. Before this is ready to merge, please address these review risks: PR is still a draft, Large change size, Touches sensitive paths, CI is failing or missing, No test files changed. Passing CI and focused tests will make the review much easier.</td>
+      </tr>
+
+      <tr>
+        <td>issue #11</td>
+        <td><span class="tag normal">normal</span></td>
+        <td>Ask for reproduction steps, expected behavior, actual behavior, version, operating system, and logs.</td>
+        <td>Thanks for the report. Could you add reproduction steps, expected behavior, actual behavior, your version, operating system, and any relevant logs? That will make this actionable for maintainers.</td>
+      </tr>
+
+      <tr>
+        <td>issue #12</td>
+        <td><span class="tag low">low</span></td>
+        <td>Ask for the maintainer workflow, expected user benefit, and whether the requester can help test or contribute.</td>
+        <td>Thanks for the suggestion. Could you describe the maintainer workflow this improves, the expected user benefit, and whether you would be able to help test or contribute the change?</td>
+      </tr></tbody>
+          </table>
+        </div>
+        <div class="section wide">
           <h2>Pull Request Risk</h2>
           <table>
             <thead><tr><th>PR</th><th>Risk</th><th>Score</th><th>Title</th><th>Reasons</th></tr></thead>
