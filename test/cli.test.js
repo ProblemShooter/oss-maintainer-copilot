@@ -37,7 +37,9 @@ test('parses audit arguments', () => {
     input: 'snapshot.json',
     format: 'json',
     repo: undefined,
-    token: undefined
+    token: undefined,
+    output: undefined,
+    githubSummary: false
   });
 });
 
@@ -69,6 +71,27 @@ test('runs audit from input file and writes json', async () => {
 
     assert.equal(code, 0);
     assert.equal(JSON.parse(output.join('')).repository.fullName, 'owner/project');
+  });
+});
+
+test('writes audit report to output file', async () => {
+  await withSnapshotFile(async (file) => {
+    const dir = await mkdtemp(join(tmpdir(), 'omc-output-'));
+    const reportFile = join(dir, 'report.md');
+    try {
+      const output = [];
+      const code = await runCli(['audit', '--input', file, '--output', reportFile], {
+        stdout: (text) => output.push(text),
+        stderr: () => {},
+        now: new Date('2026-07-15T00:00:00Z')
+      });
+
+      assert.equal(code, 0);
+      assert.equal(output.length, 0);
+      assert.match(await require('node:fs/promises').readFile(reportFile, 'utf8'), /# Maintainer Report: owner\/project/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 

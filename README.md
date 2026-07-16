@@ -127,7 +127,40 @@ oss-maintainer-copilot audit --input examples/snapshot.json --format json
 
 Issue and PR objects follow common GitHub REST fields. Pull request objects may include `files`, `changed_files`, `additions`, `deletions`, `draft`, `labels`, and `check_state`.
 
-## GitHub Actions
+## Use As A GitHub Action
+
+For the fastest repository setup, add this workflow to another repository:
+
+```yaml
+name: Maintainer Copilot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * 1"
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      checks: read
+    steps:
+      - uses: woshishadowhunter/oss-maintainer-copilot@v0.3.0
+        with:
+          token: ${{ github.token }}
+          output: maintainer-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maintainer-report
+          path: maintainer-report.md
+```
+
+The Action writes the Markdown report to the job summary and exposes outputs for `readiness-score`, `urgent-actions`, `high-risk-prs`, and `report-path`.
+
+## GitHub Actions From Source
 
 The repository includes `.github/workflows/maintainer-copilot.yml` as a starting point. It runs the audit weekly and uploads the Markdown report as an artifact.
 

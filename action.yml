@@ -1,0 +1,34 @@
+name: OSS Maintainer Copilot
+description: Generate issue triage, PR risk, release notes, readiness, and maintainer action reports.
+author: woshishadowhunter
+inputs:
+  repo:
+    description: Repository to audit, for example owner/name. Defaults to the current repository.
+    required: false
+  token:
+    description: GitHub token used to read issues, pull requests, repository files, and checks.
+    required: false
+  format:
+    description: Report format.
+    required: false
+    default: markdown
+  output:
+    description: Path where the generated report is written.
+    required: false
+    default: maintainer-report.md
+  fail-on-urgent:
+    description: Fail the workflow when urgent maintainer actions are found.
+    required: false
+    default: "false"
+outputs:
+  readiness-score:
+    description: Repository readiness score.
+  urgent-actions:
+    description: Number of urgent maintainer actions.
+  high-risk-prs:
+    description: Number of high-risk pull requests.
+  report-path:
+    description: Path to the generated report.
+runs:
+  using: node20
+  main: src/action.js

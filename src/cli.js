@@ -1,10 +1,11 @@
 const { readFile } = require('node:fs/promises');
+const { appendFile, writeFile } = require('node:fs/promises');
 const { analyzeSnapshot } = require('./analyzer');
 const { renderJsonReport, renderMarkdownReport } = require('./report');
 
 const USAGE = `Usage:
-  oss-maintainer-copilot audit --input snapshot.json [--format markdown|json]
-  oss-maintainer-copilot audit --repo owner/name [--token GITHUB_TOKEN] [--format markdown|json]
+  oss-maintainer-copilot audit --input snapshot.json [--format markdown|json] [--output report.md] [--github-summary]
+  oss-maintainer-copilot audit --repo owner/name [--token GITHUB_TOKEN] [--format markdown|json] [--output report.md] [--github-summary]
 `;
 
 function parseArgs(argv) {
@@ -14,7 +15,9 @@ function parseArgs(argv) {
     input: undefined,
     format: 'markdown',
     repo: undefined,
-    token: undefined
+    token: undefined,
+    output: undefined,
+    githubSummary: false
   };
 
   for (let index = 0; index < rest.length; index += 1) {
@@ -32,6 +35,11 @@ function parseArgs(argv) {
     } else if (arg === '--token') {
       options.token = next;
       index += 1;
+    } else if (arg === '--output') {
+      options.output = next;
+      index += 1;
+    } else if (arg === '--github-summary') {
+      options.githubSummary = true;
     } else {
       throw new Error(`Unknown argument: ${arg}`);
     }
@@ -80,7 +88,19 @@ async function runCli(argv, io = {}) {
     const report = options.format === 'json'
       ? renderJsonReport(analysis)
       : renderMarkdownReport(analysis);
-    stdout(report);
+    if (options.output) {
+      await writeFile(options.output, report, 'utf8');
+    } else {
+      stdout(report);
+    }
+    if (options.githubSummary) {
+      const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+      if (!summaryPath) {
+        stderr('GITHUB_STEP_SUMMARY is not available in this environment.\n');
+        return 2;
+      }
+      await appendFile(summaryPath, report, 'utf8');
+    }
     return 0;
   } catch (error) {
     stderr(`${error.message}\n`);

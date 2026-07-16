@@ -1,6 +1,6 @@
 {
   "name": "oss-maintainer-copilot",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Issue triage, PR risk, release notes, and repository hygiene reports for open-source maintainers.",
   "license": "MIT",
   "type": "commonjs",
@@ -17,7 +17,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check bin/oss-maintainer-copilot.js && node --check src/analyzer.js && node --check src/report.js && node --check src/github.js && node --check src/cli.js && node --check scripts/generate-demo-assets.js",
+    "check": "node --check bin/oss-maintainer-copilot.js && node --check src/analyzer.js && node --check src/report.js && node --check src/github.js && node --check src/cli.js && node --check src/action.js && node --check scripts/generate-demo-assets.js",
     "demo:assets": "node scripts/generate-demo-assets.js"
   },
   "engines": {
@@ -29,6 +29,7 @@
     "scripts",
     "docs",
     "examples",
+    "action.yml",
     "README.md",
     "README.zh-CN.md",
     "LICENSE",
